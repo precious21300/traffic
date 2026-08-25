@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartFlow Traffic Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo">
+            🚦 SmartFlow
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#customer-info">Submit Info</a>
+            <a href="#location">Location</a>
+            <a href="#messages">Messages</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- ================= HOME ================= -->
+
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <p class="tag">
+                SMART TRAFFIC SOLUTION
+            </p>
+
+            <h1>
+                Fighting Traffic
+                <span>Congestion</span>
+                Through Technology
+            </h1>
+
+            <p>
+                SmartFlow is a digital platform designed to help
+                road users report traffic congestion, share road
+                updates and identify their location.
+            </p>
+
+            <button onclick="scrollToCustomerForm()">
+                Get Started
+            </button>
+
+        </div>
+
+
+        <!-- PROFILE CARD -->
+
+        <div class="profile-card">
+
+            <div class="profile-image">
+
+                <img
+                    id="profilePicture"
+                    src="image.png"
+                    alt="Profile Picture"
+                >
+
+            </div>
+
+            <h3 id="profileName">
+                Your Name
+            </h3>
+
+            <p>
+                SmartFlow User
+            </p>
+
+            <label
+                for="photoInput"
+                class="upload"
+            >
+                📷 Add Profile Picture
+            </label>
+
+            <input
+                type="file"
+                id="photoInput"
+                accept="image/*"
+                hidden
+            >
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= CUSTOMER INFORMATION ================= -->
+
+    <section id="customer-info">
+
+        <div class="title">
+
+            <p>
+                CUSTOMER INFORMATION
+            </p>
+
+            <h2>
+                Tell Us About Your Journey
+            </h2>
+
+        </div>
+
+
+        <div class="form-container">
+
+            <label for="customerName">
+                Full Name
+            </label>
+
+            <input
+                type="text"
+                id="customerName"
+                placeholder="Enter your full name"
+            >
+
+
+            <label for="customerPhone">
+                Phone Number
+            </label>
+
+            <input
+                type="tel"
+                id="customerPhone"
+                placeholder="Enter your phone number"
+            >
+
+
+            <label for="trafficReport">
+                Traffic Information
+            </label>
+
+            <textarea
+                id="trafficReport"
+                placeholder="Describe the traffic situation..."
+            ></textarea>
+
+
+            <label for="roadName">
+                Road / Area
+            </label>
+
+            <input
+                type="text"
+                id="roadName"
+                placeholder="Example: Thika Road"
+            >
+
+
+            <button onclick="submitCustomerInfo()">
+                Submit Information
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= TRAFFIC TOOLS ================= -->
+
+    <section id="location" class="tools">
+
+        <div class="title">
+
+            <p>
+                TRAFFIC TOOLS
+            </p>
+
+            <h2>
+                Manage Your Journey
+            </h2>
+
+        </div>
+
+
+        <div class="tool-container">
+
+
+            <!-- LOCATION -->
+
+            <div class="tool-card">
+
+                <div class="icon">
+                    📍
+                </div>
+
+                <h3>
+                    My Location
+                </h3>
+
+                <p id="locationResult">
+                    Click below to detect your current location.
+                </p>
+
+                <button onclick="getLocation()">
+                    Detect Location
+                </button>
+
+            </div>
+
+
+
+            <!-- TRAFFIC -->
+
+            <div class="tool-card">
+
+                <div class="icon">
+                    🚨
+                </div>
+
+                <h3>
+                    Traffic Report
+                </h3>
+
+                <p>
+                    Report congestion or traffic problems
+                    in your area.
+                </p>
+
+                <button onclick="focusTrafficReport()">
+                    Report Traffic
+                </button>
+
+            </div>
+
+
+
+            <!-- ROAD UPDATE -->
+
+            <div class="tool-card">
+
+                <div class="icon">
+                    🛣️
+                </div>
+
+                <h3>
+                    Road Updates
+                </h3>
+
+                <p id="roadStatus">
+                    No new road updates yet.
+                </p>
+
+                <button onclick="showRoadUpdate()">
+                    Check Updates
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= HIDDEN PROJECT OUTPUT ================= -->
+
+    <!--
+        This section is hidden until the customer
+        submits their information.
+    -->
+
+    <section
+        id="projectOutput"
+        class="project-output"
+        style="display: none;"
+    >
+
+        <div class="title">
+
+            <p>
+                SUBMISSION SUCCESSFUL
+            </p>
+
+            <h2>
+                Project Overview
+            </h2>
+
+            <p>
+                Here is a summary of the information you submitted.
+            </p>
+
+        </div>
+
+
+        <div class="cards">
+
+
+            <!-- CUSTOMER -->
+
+            <div class="card">
+
+                <div class="icon">
+                    👤
+                </div>
+
+                <h3>
+                    Customer
+                </h3>
+
+                <p>
+                    <strong>Name:</strong>
+                    <span id="outputName">
+                        -
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    <span id="outputPhone">
+                        -
+                    </span>
+                </p>
+
+            </div>
+
+
+
+            <!-- TRAFFIC -->
+
+            <div class="card">
+
+                <div class="icon">
+                    🚦
+                </div>
+
+                <h3>
+                    Traffic Report
+                </h3>
+
+                <p id="outputTraffic">
+                    -
+                </p>
+
+            </div>
+
+
+
+            <!-- ROAD -->
+
+            <div class="card">
+
+                <div class="icon">
+                    🛣️
+                </div>
+
+                <h3>
+                    Road / Area
+                </h3>
+
+                <p id="outputRoad">
+                    -
+                </p>
+
+            </div>
+
+
+
+            <!-- LOCATION -->
+
+            <div class="card">
+
+                <div class="icon">
+                    📍
+                </div>
+
+                <h3>
+                    Location
+                </h3>
+
+                <p id="outputLocation">
+                    Location not detected.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="success-message">
+
+            <h3>
+                ✅ Information Received
+            </h3>
+
+            <p>
+                Thank you for using SmartFlow.
+                Your traffic information has been successfully
+                submitted.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= COMMUNITY MESSAGES ================= -->
+
+    <section id="messages">
+
+        <div class="title">
+
+            <p>
+                COMMUNITY
+            </p>
+
+            <h2>
+                Traffic Messages
+            </h2>
+
+        </div>
+
+
+        <div class="message-container">
+
+
+            <div class="message-card">
+
+                <h3>
+                    Share an Update
+                </h3>
+
+                <input
+                    type="text"
+                    id="messageInput"
+                    placeholder="Write a traffic update..."
+                >
+
+                <button onclick="sendMessage()">
+                    Send Message
+                </button>
+
+            </div>
+
+
+            <div
+                id="messageList"
+                class="message-list"
+            >
+
+                <p class="empty-message">
+                    No messages yet.
+                    Be the first to share an update.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= CONTACT ================= -->
+
+    <section id="contact">
+
+        <div class="title">
+
+            <p>
+                GET IN TOUCH
+            </p>
+
+            <h2>
+                Contact SmartFlow
+            </h2>
+
+        </div>
+
+
+        <div class="contact-container">
+
+
+            <div class="contact-card">
+
+                <div class="contact-icon">
+                    📧
+                </div>
+
+                <h3>
+                    Email
+                </h3>
+
+                <p>
+                    smartflow@example.com
+                </p>
+
+            </div>
+
+
+
+            <div class="contact-card">
+
+                <div class="contact-icon">
+                    📞
+                </div>
+
+                <h3>
+                    Phone
+                </h3>
+
+                <p>
+                    +254 700 000 000
+                </p>
+
+            </div>
+
+
+
+            <div class="contact-card">
+
+                <div class="contact-icon">
+                    📍
+                </div>
+
+                <h3>
+                    Location
+                </h3>
+
+                <p>
+                    Kenya
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            © 2026 SmartFlow Traffic Management.
+            All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
